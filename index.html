@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>연금 개혁 및 AAM 연구 대시보드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        dark: '#0f172a',
+                        card: '#1e293b',
+                        text: '#e2e8f0',
+                        muted: '#94a3b8'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Heroicons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Data Source -->
+    <script>
+const paperData = [
+  {
+    "name": "1. 자동조정장치(AAM)의 설계 및 재정적 지속가능성",
+    "description": "연금 재정의 안정을 위해 수리적으로 어떻게 자동 조정 기제를 설계하고, 불확실성을 시스템 내에서 흡수할 것인지에 집중한 연구들입니다.",
+    "papers": [
+      {
+        "authors": "de Tavernier, W. et al.",
+        "year": "2021",
+        "title": "Automatic adjustment mechanisms in pension systems",
+        "description": "OECD 국가의 2/3가 채택한 AAM의 설계 원리를 분석하며, 재정 지속가능성을 위한 수리적 장치가 정치적 갈등을 최소화하고 제도의 예측 가능성을 높이는 핵심 도구임을 시사함."
+      },
+      {
+        "authors": "Jennifer Alonso-García et al.",
+        "year": "2017",
+        "title": "Automatic balancing mechanisms for notional defined contribution accounts in the presence of uncertainty",
+        "description": "불확실한 경제 환경 속에서 NDC 계정의 재정 균형을 유지하기 위한 자동 조정 기제를 분석하며, 미래의 인구 및 경제 쇼크를 시스템 내에서 스스로 흡수하도록 설계하는 방식의 우수성을 시사함."
+      },
+      {
+        "authors": "M. C. Boado-Penas et al.",
+        "year": "2020",
+        "title": "Automatic Balancing Mechanisms for Pay-As-You-Go Pension Finance: Do They Actually Work?",
+        "description": "PAYG 재정 자동 조정 기제의 실효성을 검증하며, 수리적 정교함이 실제 재정 안정화에 기여하는 바와 정치적 실행 가능성 사이의 트레이드오프를 분석함."
+      },
+      {
+        "authors": "Devolder, P. et al.",
+        "year": "2020/2021",
+        "title": "Automatic balance mechanisms for notional defined contribution pension systems...",
+        "description": "이탈리아 NDC 시스템 사례를 통해 사회적 적정성과 재정적 지속성 사이의 최적 균형점을 모색하며, 급여 수준을 자동으로 조정하면서도 노후 소득 보장의 하한선을 지키는 설계의 중요성을 시사함."
+      },
+      {
+        "authors": "Jedynak, T.",
+        "year": "2018",
+        "title": "Automatic Balance Mechanisms as instruments of maintaining pension scheme financial sustainability",
+        "description": "자가 조정 기제(ABM)의 설계 원리와 형평성 목표 설정 방식을 연구하며, 재정적 건전성과 사회적 목표를 동시에 달성하기 위한 구체적인 수리 지표 설정을 제안함."
+      },
+      {
+        "authors": "Gannon, F. et al.",
+        "year": "2018",
+        "title": "Automatic Balancing Mechanisms in Practice: What Lessons for Pension Policy Makers?",
+        "description": "실제 정책 현장에서의 AAM 운영 사례를 통해 정책 입안자들에게 실무적인 교훈을 제공하며, 조정의 투명성이 대중의 수용성을 높이는 핵심임을 시사함."
+      },
+      {
+        "authors": "Fernández, M. F. et al.",
+        "year": "2017",
+        "title": "Automatic balancing mechanism in pay-as-you go pension systems...",
+        "description": "부과방식(PAYG)에서의 AAM 설계와 투명성 확보 방안을 다루며, 시스템 정보의 자동 공개가 세대 간 신뢰 구축의 기초가 됨을 시사함."
+      },
+      {
+        "authors": "Meneu, R. et al.",
+        "year": "2016",
+        "title": "Adjustment mechanisms and intergenerational actuarial neutrality in pension reforms",
+        "description": "보험수리적 중립성(Actuarial Neutrality)을 바탕으로 한 기대수명 연동 프레임워크를 구축하여, 인구 구조 변화에 따른 부담을 전 세대에 중립적으로 배분하는 모델을 제시함."
+      },
+      {
+        "authors": "Gannon, F. et al.",
+        "year": "2016",
+        "title": "Sustainability of pensions schemes: building a smooth automatic balance mechanism...",
+        "description": "미국 사회보장제도에 적용 가능한 완만한 형태의 자동 균형 메커니즘을 모델링하여, 급격한 제도 변화 대신 점진적인 조정을 통한 사회적 충격 완화를 제안함."
+      },
+      {
+        "authors": "Godínez-Olivares, H. et al.",
+        "year": "2016",
+        "title": "How to Finance Pensions: Optimal Strategies for Pay‐as‐You‐Go Pension Systems",
+        "description": "PAYG 시스템의 재정 안정을 위한 최적의 전략을 제안하며, 자동 조정 로드맵이 미래의 불확실한 재정 지출을 통제하는 유효한 수단임을 시사함."
+      },
+      {
+        "authors": "Sanchez Martin, et al.",
+        "year": "2014",
+        "title": "The Automatic Adjustment of Pension Expenditures in Spain: An Evaluation of the 2013 Pension Reform",
+        "description": "스페인의 2013년 연금 개혁을 평가하며, 지출 자동 조정 기제가 재정 안정을 달성하는 과정에서 발생하는 급여 적정성 논란을 분석함."
+      }
+    ]
+  },
+  {
+    "name": "2. 세대 간 형평성 및 2030 후생 효과",
+    "description": "연금 개혁이 미래 세대(2030)의 생애 효용과 세대 간 공정성에 어떤 영향을 미치는지 분석한 실증 연구들입니다.",
+    "papers": [
+      {
+        "authors": "Hélène Morsomme et al.",
+        "year": "2024",
+        "title": "Intergenerational risk sharing in pay-as-you-go pension schemes",
+        "description": "부과방식 연금 체계 내에서 세대 간 리스크 분담 모델을 제시하며, 인구 구조 변화에 대응하는 자동화된 조정이 미래 세대(2030)의 후생에 미치는 긍정적 효과를 분석함."
+      },
+      {
+        "authors": "Börsch-Supan, A. et al.",
+        "year": "2023",
+        "title": "Preventing reforming unequally",
+        "description": "AAM 도입이 기성세대의 효용을 일부 낮추는 대신 미래 진입 세대(2030)의 생애 효용을 증대시켜 세대 간 불평등을 방지하는 실증적 효과를 분석함."
+      },
+      {
+        "authors": "A. Baurin et al.",
+        "year": "2022/2023",
+        "title": "Intergenerational consequences of gradual pension reforms",
+        "description": "벨기에 사례를 통해 개혁 방식에 따른 세대 간 트레이드오프를 분석하며, 개혁이 지연될수록 청년층이 조정 부담의 85%를 떠안게 되는 불평등 구조를 시사함."
+      },
+      {
+        "authors": "Ayuso, M. & Bravo, J. M.",
+        "year": "2022",
+        "title": "Indexing pensions to life expectancy: Keeping the system fair across generations",
+        "description": "기대수명 연동을 통해 세대 간 형평성을 확보하고, 제도의 신뢰도와 장기적 지속가능성을 동시에 제고할 수 있는 방안을 시사함."
+      },
+      {
+        "authors": "Nisticò, S.",
+        "year": "2019",
+        "title": "The Challenges for Public Pension Schemes",
+        "description": "개혁 지연이 세대 간 내부수익률(IRR) 격차를 어떻게 심화시키는지 분석하며, 빠른 개혁이 오히려 미래 세대의 경제적 손실을 막는 길임을 시사함."
+      },
+      {
+        "authors": "George Kudrna et al.",
+        "year": "2018",
+        "title": "Sustainable and equitable pensions with means testing in aging economies",
+        "description": "고령화 경제에서 자산 조사를 동반한 연금 시스템의 효과를 분석하여, 공공 자원의 효율적 배분이 젊은 세대의 부담을 완화하는 공정성 제고 수단임을 시사함."
+      },
+      {
+        "authors": "Arbatli, E. C. et al.",
+        "year": "2016",
+        "title": "Automatic Adjustment Mechanisms in Asian Pension Systems?",
+        "description": "아시아 연금 시스템에 AAM 도입 시 기대되는 예측 가능성 제고를 강조하며, 제도의 안정성이 청년층의 노후 계획 수립에 기여하는 바를 분석함."
+      },
+      {
+        "authors": "Scherman, K. G.",
+        "year": "2011",
+        "title": "Automatic balancing mechanisms and social security",
+        "description": "스웨덴의 ABM 도입 사례를 분석하며, 자동 조정이 청년층의 노동 생애 연장 의지에 미치는 영향과 사회 보장의 지속성을 설명함."
+      },
+      {
+        "authors": "A. Auerbach et al.",
+        "year": "2009",
+        "title": "Welfare and Generational Equity in Sustainable Unfunded Pension Systems",
+        "description": "적립되지 않은 연금 시스템에서의 복지와 세대 간 형평성을 검토하며, 수리적 조정이 세대 간 공정성을 어떻게 담보하는지 설명함."
+      },
+      {
+        "authors": "F. Coda Moscarola et al.",
+        "year": "2024",
+        "title": "Preferences for inter-generational redistribution toward the young in three European countries",
+        "description": "유럽 3개국의 세대 간 재분배 선호를 분석하며, 고령층이 청년층을 위한 재분배를 지지하게 만드는 사회적 공정성 인식의 역할을 시사함."
+      },
+      {
+        "authors": "S. Erik et al.",
+        "year": "2017",
+        "title": "Towards an equitable and sustainable points system",
+        "description": "점수제 연금 시스템의 공정성과 지속가능성을 분석하며, 수리적 중립성을 기반으로 한 자동 조정이 세대 간 형평성을 어떻게 강화하는지 설명함."
+      },
+      {
+        "authors": "B. Czyżewski et al.",
+        "year": "2025",
+        "title": "Sense of Intergenerational Commitment of Farmers...",
+        "description": "세대 간 헌신감이 정책 채택 의지에 미치는 영향을 분석하며, 세대 간 이타주의와 의무감이 공공 정책의 지속가능성을 지탱하는 심리적 기둥임을 시사함."
+      }
+    ]
+  },
+  {
+    "name": "3. 정책 수용성, 사회적 신뢰 및 심리적 반응",
+    "description": "연금 개혁에 대한 대중의 태도, 정치적 장애물, 그리고 세대별 심리적 계약에 초점을 맞춘 연구들입니다.",
+    "papers": [
+      {
+        "authors": "L. Foster",
+        "year": "2015",
+        "title": "Young People and Attitudes towards Pension Planning",
+        "description": "청년층의 연금 계획 태도를 분석하며, 제도의 장기적 안정성과 투명성이 청년들의 능동적인 참여와 제도 신뢰 구축에 결정적인 영향을 미침을 시사함."
+      },
+      {
+        "authors": "Chen, Z. et al.",
+        "year": "2023",
+        "title": "Pension Tension: Retirement Annuity Fosters Ageism Across Countries and Cultures",
+        "description": "연금 제도가 세대 간 갈등 및 연령 차별 인식에 미치는 영향을 분석하며, 이를 완화하기 위한 제도적 장치와 소통의 필요성을 시사함."
+      },
+      {
+        "authors": "Riekhoff, A. J.",
+        "year": "2021",
+        "title": "Pension reforms, the generational welfare contract and preferences...",
+        "description": "유럽 18개국 사례를 통해 연금 개혁이 세대 간 복지 계약을 어떻게 재구성하는지 분석하며, 세대별 정책 선호도의 차이를 시사함."
+      },
+      {
+        "authors": "Robertson-Rose, L.",
+        "year": "2019",
+        "title": "Understanding Default Behaviour in Workplace Pensions: Automatic Enrolment in the UK",
+        "description": "영국의 자동 가입 사례를 통해 본 대중의 디폴트 행동을 분석하며, 투명한 시스템 설계가 청년층의 참여를 유도하는 핵심 동인임을 시사함."
+      },
+      {
+        "authors": "L. Foster et al.",
+        "year": "2019",
+        "title": "Women millennials’ perceptions of pension savings...",
+        "description": "영국의 자동 가입 제도를 통한 밀레니얼 여성들의 인식을 분석하며, 젠더 관점에서의 연금 저축 격차와 자동화 시스템의 포용성을 시사함."
+      },
+      {
+        "authors": "Solinge, H. et al.",
+        "year": "2017",
+        "title": "Older Workers' Emotional Reactions to Rising Retirement Age",
+        "description": "은퇴 연령 상향에 대한 고령 노동자의 정서적 저항과 심리적 계약 위반 지각을 분석하여, 개혁 시 정서적 안정 장치의 중요성을 시사함."
+      },
+      {
+        "authors": "Weaver, R. K.",
+        "year": "2011/2016",
+        "title": "The politics of automatic stabilization mechanisms / Privileging Policy Change?",
+        "description": "AAM 도입 시 발생하는 정치적 장애물과 정치인의 비난 회피(Blame Avoidance) 전략을 분석하며, 지속 가능한 정책 유지를 위한 메커니즘을 제안함."
+      },
+      {
+        "authors": "Börsch-Supan, A.",
+        "year": "2014",
+        "title": "Rational pension reform",
+        "description": "자동 조정 규칙 도입을 통해 개혁을 합리화하고 정치적 재량에 따른 비난 가능성을 축소하는 효과를 시사함."
+      },
+      {
+        "authors": "Giuseppe Rainieri et al.",
+        "year": "2023",
+        "title": "The psychological, human factors and socio-technical contribution...",
+        "description": "신기술 도입 시 발생하는 불안을 분석하여, 불확실한 시스템에 대한 사용자 신뢰 구축이 정책 안착의 핵심임을 시사함."
+      },
+      {
+        "authors": "Christy J W Ledford et al.",
+        "year": "2025",
+        "title": "Building and sustaining restorative community trust and engagement...",
+        "description": "공동 연구 네트워크를 통한 신뢰 구축 과정을 다루며, 정책 설계 단계에서의 참여가 시스템의 민주적 정당성을 높이는 요소임을 시사함."
+      },
+      {
+        "authors": "Theresa Sommers et al.",
+        "year": "2025",
+        "title": "Building trust and equity in vaccine communication...",
+        "description": "복잡한 정책 결정 전달 시 소외된 그룹의 신뢰를 얻는 전략의 중요성을 분석하여, 연금 개혁 소통에서의 형평성 확보 필요성을 시사함."
+      },
+      {
+        "authors": "Ava J. Reck et al.",
+        "year": "2025",
+        "title": "Building trust in rural communities...",
+        "description": "취약 지역 공동체와의 신뢰 구축 전략을 통해, 데이터 수집과 정책 집행에 있어 신뢰 관계가 장기 성과를 좌우한다는 점을 시사함."
+      },
+      {
+        "authors": "Chien-fei Chen et al.",
+        "year": "2020",
+        "title": "Coronavirus comes home? Energy use, home energy management...",
+        "description": "위기 상황에서 정부에 대한 신뢰가 개인의 행동 변화에 미치는 영향을 분석하여, 연금 위기 시 정부 신뢰의 역할을 시사함."
+      },
+      {
+        "authors": "Tingwei Feng et al.",
+        "year": "2025",
+        "title": "Network analysis of social support and anxiety symptoms...",
+        "description": "사회적 안전망이 심리적 안정과 시스템 신뢰도에 기여하는 바를 분석하여, 연금이 갖는 심리적 보호 효과를 시사함."
+      },
+      {
+        "authors": "Arsalan Humayun et al.",
+        "year": "2025",
+        "title": "Artificial intelligence as a predictive tool for mental health status...",
+        "description": "기술적 정교함(AI 등)이 사용자 불안을 완화하는 도구로서 작용할 가능성을 분석하여, 연금의 수리적 정교함이 갖는 안심 효과를 시사함."
+      },
+      {
+        "authors": "Zhiyi Li et al.",
+        "year": "2025",
+        "title": "How Social Trust Affects Young Adults’ Mental Health...",
+        "description": "사회적 신뢰가 청년층의 정신 건강에 미치는 영향을 분석하며, 공동체의 지속가능성이 개인의 미래 낙관론과 직결됨을 시사함."
+      },
+      {
+        "authors": "Yu-hsien Sung",
+        "year": "2025",
+        "title": "Effective Judicial Communication and Trust in the Judiciary",
+        "description": "투명한 정보 공개가 시스템 전반의 사회적 신뢰를 구축하는 기반임을 시사하며, 연금 개혁 주체들의 소통 의무를 강조함."
+      },
+      {
+        "authors": "Bernadette Hyland-Wood et al.",
+        "year": "2021",
+        "title": "Toward effective government communication strategies...",
+        "description": "일관성 있고 근거 중심의 메시지가 대중의 불안을 완화하고 정책 순응도를 높인다는 점을 시사함."
+      },
+      {
+        "authors": "Christoph Mittendorf et al.",
+        "year": "2019",
+        "title": "Trust in sharing encounters among millennials",
+        "description": "디지털 플랫폼 기반의 투명한 시스템이 청년층의 참여를 유도하는 핵심 동인임을 분석함."
+      },
+      {
+        "authors": "S. Krokstad et al.",
+        "year": "2022",
+        "title": "Divergent decennial trends in mental health according to age...",
+        "description": "미래에 대한 불확실성이 청년들의 사회 제도에 대한 냉소와 불신으로 이어질 위험을 분석하며 개혁의 시급성을 시사함."
+      },
+      {
+        "authors": "V. Guardabassi",
+        "year": "2025",
+        "title": "Improving children’s attitudes towards older people’s competences...",
+        "description": "세대 간 교류가 세대 갈등을 완화하고 연금 개혁의 사회적 합의를 돕는 기반이 됨을 시사함."
+      },
+      {
+        "authors": "Armin Granulo et al.",
+        "year": "2025",
+        "title": "Psychological reactance to system-level policies...",
+        "description": "제도 변화 이전의 정보 제공과 자율성 보장이 정책 저항을 완화하는 열쇠임을 분석함."
+      },
+      {
+        "authors": "Alexandra-Niculina Gherguț-Babii et al.",
+        "year": "2025",
+        "title": "Challenges for NGO Communication Practitioners...",
+        "description": "연금 개혁에 대한 정확한 정보가 온라인상에서 왜곡되지 않도록 하는 전략의 필요성을 시사함."
+      },
+      {
+        "authors": "Yue Hu et al.",
+        "year": "2023",
+        "title": "Insights from China: understanding the impact of community resilience and government trust...",
+        "description": "강력한 제도적 신뢰가 위기 상황에서 사회적 탄력성을 유지하는 핵심임을 시사함."
+      },
+      {
+        "authors": "C. Büscher et al.",
+        "year": "2015",
+        "title": "“Trust” and “confidence” as socio-technical problems...",
+        "description": "시스템 전환 시 발생하는 신뢰 문제를 분석하여, 연금 대전환 과정에서의 기술적 안정성과 사회적 신뢰 병행을 시사함."
+      },
+      {
+        "authors": "Jinfeng Zhang et al.",
+        "year": "2021",
+        "title": "Community resilience and anxiety among Chinese older adults...",
+        "description": "지방 정부에 대한 신뢰가 불안을 조절하는 역할을 분석하여, 밀착형 소통이 정책 지지도를 높이는 방안임을 시사함."
+      },
+      {
+        "authors": "R. Swart et al.",
+        "year": "2023",
+        "title": "Meta-analyses reveal the importance of socio-psychological factors...",
+        "description": "신념과 태도가 정책 수용성에 미치는 강력한 메커니즘을 분석하여 개혁 홍보의 심리적 접근 필요성을 시사함."
+      }
+    ]
+  },
+  {
+    "name": "4. 금융 문해력 및 사회적 자본",
+    "description": "개인의 경제적 역량과 사회적 관계가 연금 제도에 대한 인식과 준비에 미치는 영향을 다룬 연구들입니다.",
+    "papers": [
+      {
+        "authors": "A. Lusardi et al.",
+        "year": "2013",
+        "title": "The Economic Importance of Financial Literacy: Theory and Evidence",
+        "description": "금융 문해력이 높을수록 연금 시스템의 필요성을 수용하고 준비하는 태도가 강화됨을 분석하며 교육의 중요성을 시사함."
+      },
+      {
+        "authors": "P. Bongini et al.",
+        "year": "2019",
+        "title": "University students and retirement planning: never too early",
+        "description": "조기 금융 교육과 연금 제도 노출이 미래 준비에 대한 불안을 감소시키고 긍정적 태도를 형성함을 시사함."
+      },
+      {
+        "authors": "Utkarsh et al.",
+        "year": "2020",
+        "title": "Catch them young: Impact of financial socialization...",
+        "description": "청년기부터 형성된 연금 지식이 장기적인 시스템 신뢰의 기반이 됨을 분석함."
+      },
+      {
+        "authors": "Chris M. Boyd et al.",
+        "year": "2025",
+        "title": "On My Own: Boosting Financial Literacy Among Disadvantaged Youth in Peru",
+        "description": "경제적 소외 계층 청년의 미래 대비 역량을 강화하는 것이 사회 전체의 안정성에 기여함을 시사함."
+      },
+      {
+        "authors": "Getaneh Mulualem Belay et al.",
+        "year": "2025",
+        "title": "Perceptions, barriers, and coping preferences...",
+        "description": "연금 정책 설계 시 사회적 소수자와 취약 계층에 대한 특별한 배려가 형평성의 완성임을 시사함."
+      },
+      {
+        "authors": "Kitty Shaw et al.",
+        "year": "2015",
+        "title": "Exploring the pension ‘X factor’ for generation Y men",
+        "description": "복잡한 연금 구조가 불신을 야기하므로 단순하고 직관적인 정보 전달이 신뢰 구축에 필수적임을 시사함."
+      },
+      {
+        "authors": "K. G. V. Seeberg et al.",
+        "year": "2025",
+        "title": "Importance of skills development on labour market participation...",
+        "description": "연금 수급 연령 상향 시 병행되어야 할 고용 유지 및 기술 교육 정책의 필요성을 시사함."
+      },
+      {
+        "authors": "Zhiyi Luo et al.",
+        "year": "2025",
+        "title": "Healthcare deprivation matters...",
+        "description": "연금 소득 보장이 고령화 사회의 전반적인 사회적 불안을 완화하는 핵심 기제임을 시사함."
+      },
+      {
+        "authors": "Zizhuo Wang et al.",
+        "year": "2025",
+        "title": "The Fragility of Social Capital: How Lack of Specific Trust...",
+        "description": "특정 대상에 대한 신뢰 결여가 복지 시스템 전체의 지속가능성을 위협할 수 있다는 경고를 시사함."
+      },
+      {
+        "authors": "S. Salsbury et al.",
+        "year": "2025",
+        "title": "Age differences in demographic and clinical characteristics...",
+        "description": "수혜자의 생애 주기에 맞춘 정교한 타겟팅이 서비스 만족도와 신뢰를 높인다는 점을 시사함."
+      },
+      {
+        "authors": "Jiaoling Huang et al.",
+        "year": "2025",
+        "title": "Associations Between Social Media Use and Anxiety and Depression...",
+        "description": "디지털 정보 전달 방식이 고령층의 정서와 제도적 신뢰에 미치는 영향을 분석함."
+      },
+      {
+        "authors": "Fang-Hua Jhang",
+        "year": "2020",
+        "title": "Changes in trust and trait anxiety...",
+        "description": "사회적 신뢰가 높은 환경에서 노인들이 시스템에 더 잘 순응하며 긍정적인 삶을 유지함을 시사함."
+      },
+      {
+        "authors": "Juliet Pietsch et al.",
+        "year": "2025",
+        "title": "Fairness and Belonging: Public Attitudes Towards Migration...",
+        "description": "자원 배분 시 국민들이 느끼는 '공정함'의 기준이 정책 지지도를 결정한다는 점을 분석함."
+      },
+      {
+        "authors": "Juliana Salvadorinho et al.",
+        "year": "2025",
+        "title": "Engagement strategies in a digital multigenerational world...",
+        "description": "연금 시스템 역시 디지털 기술을 활용해 세대별 요구사항을 반영하고 소통해야 함을 시사함."
+      },
+      {
+        "authors": "P. Zaninotto et al.",
+        "year": "2021",
+        "title": "Immediate and Longer-Term Changes in the Mental Health...",
+        "description": "위기 시 사회적 안전망(연금 등)의 존재가 정신적 회복탄력성에 미치는 지대한 영향을 분석함."
+      },
+      {
+        "authors": "David Kosař",
+        "year": "2025",
+        "title": "Embedding Strategies of the European Apex Courts...",
+        "description": "공공 기관의 광범위한 소통 의무가 사회 모든 계층의 신뢰를 얻는 데 필수적임을 시사함."
+      }
+    ]
+  },
+  {
+    "name": "5. 투자 전략 및 리스크 관리",
+    "description": "AAM 환경 하에서 기금의 운용 효율성과 지속 가능한 투자 방향을 다룬 연구들입니다.",
+    "papers": [
+      {
+        "authors": "Kimura, S. et al.",
+        "year": "2023",
+        "title": "Investment risk-taking and benefit adequacy...",
+        "description": "일본 사례를 통해 AAM 하에서의 기금 운용 리스크와 급여 적정성 사이의 최적 균형점을 분석함."
+      },
+      {
+        "authors": "Boado-Penas, M. C. et al.",
+        "year": "2020",
+        "title": "Automatic balancing mechanisms for mixed pension systems...",
+        "description": "혼합형 연금 체계에서 투자 전략에 따른 AAM의 도입 효과와 재정 안정성을 분석함."
+      },
+      {
+        "authors": "A. Chen et al.",
+        "year": "2021",
+        "title": "Intergenerational risk sharing in a defined contribution pension system...",
+        "description": "시장 변동성 속에서도 세대 간 공정성을 유지할 수 있는 최적의 기금 배분 전략을 제안함."
+      },
+      {
+        "authors": "Rob Bauer et al.",
+        "year": "2018",
+        "title": "Get Real! Individuals Prefer More Sustainable Investments",
+        "description": "연금 기금 운용에 ESG 가치를 반영하는 것이 가입자들의 신뢰와 지지를 얻는 유효한 전략임을 시사함."
+      }
+    ]
+  }
+];
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-dark text-text h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-card border-r border-gray-700 flex flex-col hidden md:flex">
+        <div class="p-6 border-b border-gray-700">
+            <h1 class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-green-400">
+                AAM Research
+            </h1>
+            <p class="text-xs text-muted mt-1">연금 개혁 논문 아카이브</p>
+        </div>
+        <nav class="flex-1 overflow-y-auto p-4 space-y-2" id="category-nav">
+            <!-- Categories injected here -->
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <button class="w-full flex items-center gap-2 px-4 py-2 text-sm text-muted hover:text-white transition" onclick="toggleDarkMode()">
+                <i data-lucide="moon" class="w-4 h-4"></i> 다크 모드
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col h-full overflow-hidden">
+        <!-- Header -->
+        <header class="bg-card/50 backdrop-blur-md border-b border-gray-700 p-4 flex items-center justify-between z-10">
+            <div class="flex items-center gap-4">
+                <button class="md:hidden p-2 text-muted hover:text-white" onclick="toggleSidebar()">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+                <div class="relative w-96 max-w-full">
+                    <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted"></i>
+                    <input type="text" id="search-input" placeholder="논문 제목, 저자, 키워드 검색..." 
+                           class="w-full bg-dark border border-gray-700 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:border-primary transition">
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="text-xs text-muted">Total Papers: <span id="total-count" class="text-white font-bold">0</span></span>
+            </div>
+        </header>
+
+        <!-- Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-6 scroll-smooth" id="content-area">
+            <!-- Paper cards injected here -->
+        </div>
+    </main>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // State
+        let activeCategory = 'all';
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSidebar();
+            renderContent();
+            updateTotalCount();
+        });
+
+        // Search logic
+        const searchInput = document.getElementById('search-input');
+        searchInput.addEventListener('input', (e) => {
+            renderContent(e.target.value);
+        });
+
+        // Toggle Sidebar (Mobile)
+        function toggleSidebar() {
+            document.querySelector('aside').classList.toggle('hidden');
+            document.querySelector('aside').classList.toggle('absolute');
+            document.querySelector('aside').classList.toggle('z-50');
+            document.querySelector('aside').classList.toggle('h-full');
+        }
+
+        // Render Sidebar
+        function renderSidebar() {
+            const nav = document.getElementById('category-nav');
+            
+            // 'All' button
+            const allBtn = createNavButton('전체 보기', 'all');
+            nav.appendChild(allBtn);
+
+            paperData.forEach((cat, index) => {
+                const btn = createNavButton(cat.name.split('.')[1].trim(), index); // Extract simple name
+                nav.appendChild(btn);
+            });
+        }
+
+        function createNavButton(label, id) {
+            const btn = document.createElement('button');
+            btn.className = `w-full text-left px-4 py-3 rounded-lg text-sm font-medium transition flex items-center gap-2 ${activeCategory === id ? 'bg-primary/10 text-primary' : 'text-muted hover:bg-gray-800 hover:text-white'}`;
+            btn.innerHTML = `<span>${label}</span>`;
+            if(id !== 'all') {
+                // Count badge
+                const count = paperData[id].papers.length;
+                btn.innerHTML += `<span class="ml-auto text-xs bg-gray-700 px-2 py-0.5 rounded-full text-gray-300">${count}</span>`;
+            }
+            btn.onclick = () => {
+                activeCategory = id;
+                renderSidebar(); // Re-render to update active state
+                renderContent(searchInput.value);
+                // Clear nav
+                const nav = document.getElementById('category-nav');
+                nav.innerHTML = '';
+                renderSidebar();
+            };
+            return btn;
+        }
+
+        // Render Content
+        function renderContent(filter = '') {
+            const container = document.getElementById('content-area');
+            container.innerHTML = '';
+            
+            filter = filter.toLowerCase();
+
+            let totalPapers = 0;
+
+            paperData.forEach((cat, index) => {
+                // Filter logic
+                if (activeCategory !== 'all' && activeCategory !== index) return;
+
+                const filteredPapers = cat.papers.filter(p => 
+                    p.title.toLowerCase().includes(filter) ||
+                    p.authors.toLowerCase().includes(filter) ||
+                    p.description.toLowerCase().includes(filter)
+                );
+
+                if (filteredPapers.length === 0 && activeCategory !== 'all') {
+                     container.innerHTML = `<div class="text-center text-muted py-10">검색 결과가 없습니다.</div>`;
+                     return;
+                }
+                if (filteredPapers.length === 0) return;
+
+                // Category Section
+                const section = document.createElement('div');
+                section.className = 'mb-12';
+                section.innerHTML = `
+                    <div class="mb-6 sticky top-0 bg-dark/95 backdrop-blur py-2 z-0 border-b border-gray-800">
+                        <h2 class="text-2xl font-bold text-white">${cat.name}</h2>
+                        <p class="text-gray-400 text-sm mt-1">${cat.description}</p>
+                    </div>
+                `;
+
+                // Grid
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6';
+
+                filteredPapers.forEach(paper => {
+                    const card = document.createElement('div');
+                    card.className = 'group bg-card border border-gray-700 rounded-xl p-5 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5 transition duration-300 flex flex-col';
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-xs font-semibold bg-blue-500/10 text-blue-400 px-2 py-1 rounded">${paper.year}</span>
+                            <button class="text-muted hover:text-white transition" title="Copy Citation" onclick="copyCitation('${paper.title}', '${paper.authors}', '${paper.year}')">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <a href="https://scholar.google.com/scholar?q=${encodeURIComponent(paper.title)}" target="_blank" class="block group-hover:text-primary transition">
+                            <h3 class="text-lg font-bold text-white mb-2 leading-snug hover:underline decoration-primary/50 underline-offset-4">${paper.title}</h3>
+                        </a>
+                        <p class="text-xs text-gray-400 mb-4 font-mono">${paper.authors}</p>
+                        <p class="text-sm text-gray-300 leading-relaxed overflow-y-auto max-h-32 scrollbar-hide flex-1">${paper.description}</p>
+                    `;
+                    grid.appendChild(card);
+                    totalPapers++;
+                });
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            });
+            
+            lucide.createIcons();
+            
+            // Update counts if all
+            if(activeCategory === 'all' && filter === '') {
+                 document.getElementById('total-count').innerText = totalPapers;
+            } else {
+                 // dynamic count based on filter
+                 document.getElementById('total-count').innerText = totalPapers;
+            }
+        }
+
+        function updateTotalCount() {
+             let total = 0;
+             paperData.forEach(cat => total += cat.papers.length);
+             document.getElementById('total-count').innerText = total;
+        }
+
+        function copyCitation(title, authors, year) {
+            const text = `${authors} (${year}). "${title}".`;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Citation copied to clipboard!');
+            });
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+    </script>
+</body>
+</html>
